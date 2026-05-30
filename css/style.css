@@ -1,0 +1,262 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #0d0d1a;
+  --bg-panel: #14142a;
+  --bg-section: #1a1a35;
+  --border: #2a2a4a;
+  --gold: #c8a84b;
+  --green: #4a7c59;
+  --text: #ddd8cc;
+  --text-dim: #888;
+  --text-hint: #666;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  background: var(--bg-dark);
+  color: var(--text);
+}
+
+/* ── Panel ─────────────────────────────────────────────── */
+
+#panel {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  padding: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+  margin-bottom: 14px;
+}
+
+section {
+  background: var(--bg-section);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+/* ── File input ─────────────────────────────────────────── */
+
+input[type="file"] {
+  display: none;
+}
+
+.file-label {
+  display: block;
+  text-align: center;
+  padding: 8px 12px;
+  background: #222240;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  transition: border-color 0.2s, color 0.2s;
+  margin-bottom: 8px;
+}
+
+.file-label:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+#thumbCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #0d0d1a;
+}
+
+/* ── Sliders & selects ──────────────────────────────────── */
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+label:last-child {
+  margin-bottom: 0;
+}
+
+label span:not(.hint) {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: #0d0d1a;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: 1px solid var(--gold);
+}
+
+.hint {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-hint);
+  margin-top: 2px;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+
+button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#generateBtn {
+  background: var(--green);
+  color: #fff;
+}
+
+#generateBtn:hover:not(:disabled) {
+  background: #5a9c6e;
+}
+
+#exportBtn {
+  background: var(--gold);
+  color: #0d0d1a;
+  margin-bottom: 0;
+}
+
+#exportBtn:hover:not(:disabled) {
+  background: #dab85a;
+}
+
+.status {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  min-height: 1.2em;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* ── Info section ───────────────────────────────────────── */
+
+.info {
+  margin-bottom: 0;
+}
+
+.info p {
+  font-size: 0.75rem;
+  color: var(--text-hint);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.info p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Preview pane ───────────────────────────────────────── */
+
+#preview {
+  flex: 1;
+  position: relative;
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+#preview canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#previewHint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-hint);
+  font-size: 0.9rem;
+  pointer-events: none;
+  text-align: center;
+  padding: 20px;
+}
+
+#imageStatus {
+  margin-top: 6px;
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photobauble — Lithophane Ornament Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="panel">
+    <h1>Photobauble</h1>
+    <p class="subtitle">Lithophane Ornament Generator</p>
+
+    <section>
+      <div class="section-label">1. Upload Image</div>
+      <label class="file-label" for="imageInput">Choose Photo…</label>
+      <input type="file" id="imageInput" accept="image/*">
+      <canvas id="thumbCanvas" width="260" height="180"></canvas>
+      <p id="imageStatus" class="hint">No image loaded</p>
+    </section>
+
+    <section>
+      <div class="section-label">2. Set Parameters</div>
+
+      <label>
+        Outer Diameter: <span id="diameterVal">80</span> mm
+        <input type="range" id="diameter" min="60" max="150" step="1" value="80">
+      </label>
+
+      <label>
+        Min Wall Thickness: <span id="minThickVal">1.2</span> mm
+        <input type="range" id="minThick" min="0.8" max="2.0" step="0.1" value="1.2">
+        <span class="hint">Lightest pixels</span>
+      </label>
+
+      <label>
+        Max Wall Thickness: <span id="maxThickVal">3.0</span> mm
+        <input type="range" id="maxThick" min="2.0" max="6.0" step="0.1" value="3.0">
+        <span class="hint">Darkest pixels</span>
+      </label>
+
+      <label>
+        Hook Hole Diameter: <span id="hookDiaVal">5.0</span> mm
+        <input type="range" id="hookDia" min="3" max="8" step="0.5" value="5">
+      </label>
+
+      <label>
+        Resolution
+        <select id="resolution">
+          <option value="64,32">Low (64×32) — fast</option>
+          <option value="128,64" selected>Medium (128×64)</option>
+          <option value="256,128">High (256×128) — slow</option>
+        </select>
+      </label>
+    </section>
+
+    <section>
+      <div class="section-label">3. Generate &amp; Export</div>
+      <button id="generateBtn" disabled>Generate Preview</button>
+      <button id="exportBtn" disabled>⬇ Download STL</button>
+      <p id="statusMsg" class="status"></p>
+    </section>
+
+    <section class="info">
+      <div class="section-label">About</div>
+      <p>Upload a photo and this tool generates a 3D-printable spherical lithophane Christmas ornament. Dark areas become thick walls, light areas become thin — when backlit, the image glows through.</p>
+      <p>Print in white or translucent PLA/PETG at 0.1–0.2mm layer height.</p>
+    </section>
+  </div>
+
+  <div id="preview">
+    <div id="previewHint">← Upload an image and click Generate Preview</div>
+  </div>
+
+  <canvas id="imageCanvas" style="display:none"></canvas>
+</body>
+</html>
